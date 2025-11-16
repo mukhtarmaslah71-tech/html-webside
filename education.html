@@ -1,0 +1,244 @@
+ <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mukhtar — edducational</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#071022;
+      --card:#0f2430;
+      --accent:#00c2ff;
+      --accent-2:#2bd0ff;
+      --muted:rgba(255,255,255,0.7);
+      --glass:rgba(255,255,255,0.03);
+      --neon:rgba(32,198,255,0.12);
+      --primary: #0ea5b9;
+      --container:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, Poppins, system-ui, -apple-system, "Segoe UI", Roboto;background:linear-gradient(180deg,#03111a 0%, #071022 60%);color:#eaf6ff}
+    body{padding:36px;display:flex;justify-content:center}
+    .wrap{width:100%;max-width:var(--container)}
+
+    /* layout: two panels - left main, right sidebar */
+    .layout{display:grid;grid-template-columns:1fr 420px;gap:28px}
+
+    /* left hero */
+    .hero{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;padding:48px;box-shadow:0 30px 60px rgba(2,8,20,0.6);position:relative;overflow:hidden;min-height:520px;
+      transform:translateY(12px);opacity:0;animation:fadeInUp .7s ease-out .1s forwards
+    }
+    @keyframes fadeInUp{to{transform:none;opacity:1}}
+
+    .nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+    .nav .brand{font-weight:700;letter-spacing:0.4px}
+    .nav .menu{display:flex;gap:18px}
+    .nav .menu a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;opacity:0.9}
+
+    .hero-grid{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:center}
+
+    .intro h1{font-size:34px;margin:0 0 8px 0;line-height:1.05}
+    .role{color:var(--accent);font-weight:700;font-size:18px;margin-bottom:12px}
+    .lead{color:var(--muted);max-width:520px;line-height:1.6}
+
+    .cta{display:flex;gap:12px;margin-top:20px}
+    .btn{padding:12px 18px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#021225;border:none;font-weight:700;cursor:pointer;box-shadow:0 10px 30px rgba(0,194,255,0.12);transition:transform .22s ease,box-shadow .22s ease}
+    .btn:hover{transform:translateY(-6px);box-shadow:0 28px 60px rgba(2,14,34,0.55)}
+    .btn.secondary{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.04)}
+
+    .socials{display:flex;gap:14px;margin-top:18px}
+    .icon{width:36px;height:36px;border-radius:999px;background:rgba(255,255,255,0.02);display:grid;place-items:center;color:var(--muted);font-weight:700}
+    .icon:hover{transform:translateY(-6px);transition:transform .22s ease}
+
+    /* big portrait */
+    .portrait{width:320px;height:360px;border-radius:12px;overflow:hidden;box-shadow:0 20px 60px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.02);position:relative}
+    .portrait::after{content:'';position:absolute;inset:0;background:linear-gradient(120deg, transparent, rgba(2,10,25,0.35));mix-blend-mode:multiply}
+    .portrait img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02);transition:transform 6s ease;animation:float 6s ease-in-out infinite}
+    @keyframes float{0%{transform:translateY(4px) scale(1.02)}50%{transform:translateY(-6px) scale(1.03)}100%{transform:translateY(4px) scale(1.02)}}
+
+    /* About section below hero */
+    .about{margin-top:28px;padding:26px;background:linear-gradient(180deg, rgba(0,0,0,0.18), rgba(255,255,255,0.01));border-radius:10px}
+    .about h2{margin:0 0 10px 0}
+    .about p{color:var(--muted);line-height:1.6}
+
+    /* right column - journey + skills + contact */
+    .sidebar{display:flex;flex-direction:column;gap:20px}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;padding:18px;box-shadow:0 18px 40px rgba(2,8,20,0.6);opacity:0;transform:translateY(10px);animation:fadeInUp .7s ease-out .2s forwards}
+
+    .timeline{display:grid;grid-template-columns:1fr;gap:12px}
+    .timeline-item{border:1px solid rgba(255,255,255,0.04);padding:12px;border-radius:8px;transition:transform .18s ease,box-shadow .18s ease}
+    .timeline-item:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(3,10,30,0.5)}
+    .timeline-item h4{margin:0;font-size:14px;color:var(--accent)}
+    .timeline-item p{margin:6px 0 0 0;color:var(--muted);font-size:13px}
+
+    .skill-bars{display:grid;grid-template-columns:1fr;gap:10px;padding-top:8px}
+    .bar{background:rgba(255,255,255,0.03);border-radius:8px;padding:10px}
+    .bar .label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px}
+    .bar .track{height:8px;background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));border-radius:999px;overflow:hidden}
+    .bar .fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px;transition:width 1s cubic-bezier(.2,.9,.2,1)}
+
+    .contact-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .contact-form input,.contact-form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#eaf6ff}
+    .contact-form textarea{grid-column:1/ -1;min-height:110px}
+    .submit{grid-column:1/ -1;justify-self:start;padding:10px 18px;border-radius:8px;background:linear-gradient(90deg,var(--accent),var(--accent-2));border:none;color:#021225;font-weight:700;margin-top:6px}
+
+    /* footer */
+    .footer{margin-top:18px;text-align:center;color:rgba(255,255,255,0.3);font-size:13px}
+
+    /* animations on scroll-ish - simple intersection observer inlined JS will trigger */
+
+    @media (max-width:1080px){.layout{grid-template-columns:1fr 360px}}
+    @media (max-width:860px){.layout{grid-template-columns:1fr} .portrait{display:none}}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="layout">
+      <main class="hero" role="main">
+        <nav class="nav">
+          <div class="brand">Education.</div>
+          <div class="menu">
+            <a href="phonetype.html" target=_blank, class="active">HOME</a>
+            <a href="skills.html" target="_blank">skills</a>
+            <a href="education.html">Education</a>
+            <a href="https://wa.me/613007771">Contact</a>
+          </div>
+        </nav>
+
+        <div class="hero-grid">
+          <div class="intro">
+            <h1>Hi, I'm <strong>Mukhtar Maslah Abdullahi</strong></h1>
+            <div class="role">IT Student &amp; Professional Enumerator</div>
+            <p class="lead">I'm an IT student based in Baidoa, Somalia with 3+ years experience working as an enumerator for NGOs including ACTED, Mercy Corps and Plan International. I specialize in data collection, Kobo/ODK forms, field supervision and basic data cleaning/analysis.</p>
+
+            <div class="cta">
+              <button class="btn">Hire Me</button>
+              <button class="btn secondary">Let's Talk</button>
+            </div>
+
+            <div class="socials" aria-hidden="true">
+              <div class="icon">in</div>
+              <div class="icon">G</div>
+              <div class="icon">B</div>
+            </div>
+
+            <div style="margin-top:22px;color:var(--muted);font-size:14px">Location: Baidoa, Somalia &nbsp; • &nbsp; Email: <a class="link" href="mailto:mukhtarmaslah71@gmail.com">mukhtarmaslah71@gmail.com</a> &nbsp; • &nbsp; Phone: <a class="link" href="tel:+252613007771">+252 61 300 7771</a></div>
+
+            <div class="about" id="about">
+              <h2>About Me</h2>
+              <p>I combine field experience with technical skills — building reliable survey forms on Kobo/ODK, supervising enumerator teams, ensuring data quality in challenging field contexts, and producing clean datasets for analysis. I am completing a degree in IT and I'm eager to apply my skills in research, monitoring & evaluation, and data-driven programs.</p>
+            </div>
+
+          </div>
+
+          <div class="portrait" aria-hidden="true">
+            <img src="mk.jpg" alt="Mukhtar portrait">
+          </div>
+        </div>
+
+        <section id="projects" style="margin-top:22px">
+          <div style="display:flex;gap:12px;align-items:center;justify-content:space-between">
+            <h3 style="margin:0">Recent Work & Stats</h3>
+            <div style="color:var(--muted);font-size:13px">3 years experience • Kobo/ODK • MS Office</div>
+          </div>
+          <div style="display:flex;gap:12px;margin-top:12px">
+            <div style="flex:1;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:12px;border-radius:8px">
+              <strong>Enumerations</strong>
+              <div style="color:var(--muted);font-size:13px;margin-top:6px">1000+ household interviews completed</div>
+            </div>
+            <div style="flex:1;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:12px;border-radius:8px"> 
+              <strong>Supervision</strong>
+              <div style="color:var(--muted);font-size:13px;margin-top:6px">Led teams of up to 12 enumerators in the field</div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="sidebar">
+        <section class="card">
+          <h3 style="margin:0 0 8px 0">My Journey</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <h4>May 2023 - May 2024 — ACTED</h4>
+              <p>Field Enumerator / Data Collection — supervised data collection and ensured quality using KoboToolbox and ODK.</p>
+            </div>
+            <div class="timeline-item">
+              <h4>May 2022 - Apr 2023 — Mercy Corps</h4>
+              <p>Enumerator — household surveys, GPS mapping and baseline data collection.</p>
+            </div>
+            <div class="timeline-item">
+              <h4>Feb 2024 - Feb 2025 — Plan International</h4>
+              <p>Enumerator & Data Assistant — supported data cleaning and reporting.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" id="skills">
+          <h3 style="margin:0 0 12px 0">My Skills</h3>
+          <div style="display:grid;gap:10px">
+            <div class="bar">
+              <div class="label"><span>Survey Design (Kobo/ODK)</span><span>92%</span></div>
+              <div class="track"><div class="fill" data-fill="92"></div></div>
+            </div>
+            <div class="bar">
+              <div class="label"><span>Data Cleaning (Excel/SPSS)</span><span>86%</span></div>
+              <div class="track"><div class="fill" data-fill="86"></div></div>
+            </div>
+            <div class="bar">
+              <div class="label"><span>Field Supervision</span><span>90%</span></div>
+              <div class="track"><div class="fill" data-fill="90"></div></div>
+            </div>
+            <div class="bar">
+              <div class="label"><span>Mobile Data Collection</span><span>94%</span></div>
+              <div class="track"><div class="fill" data-fill="94"></div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" id="contact">
+          <h3 style="margin:0 0 12px 0">Contact Me</h3>
+          <form class="contact-form" onsubmit="event.preventDefault();alert('Message sent (demo)')">
+            <input type="text" placeholder="Full name" required>
+            <input type="email" placeholder="Email address" required>
+            <input type="text" placeholder="Mobile number" value="+252 61 300 7771">
+            <input type="text" placeholder="Subject">
+            <textarea placeholder="Your message"></textarea>
+            <button class="submit" type="submit">Send message</button>
+          </form>
+        </section>
+
+        <div class="footer">© 2025 Mukhtar Maslah Abdullahi — All rights reserved</div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    // animate progress bars on load
+    window.addEventListener('load', ()=>{
+      document.querySelectorAll('.fill').forEach((el, i)=>{
+        const value = el.getAttribute('data-fill');
+        setTimeout(()=>{el.style.width = value + '%';}, 200 + i*120);
+      });
+
+      // small entrance for cards when they appear in viewport (simple)
+      const obs = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+            entry.target.style.transform='none';
+            entry.target.style.opacity='1';
+            obs.unobserve(entry.target);
+          }
+        })
+      },{threshold:0.15});
+
+      document.querySelectorAll('.card').forEach(c=>obs.observe(c));
+    });
+  </script>
+</body>
+</html>
